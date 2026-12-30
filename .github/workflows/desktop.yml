@@ -1,0 +1,116 @@
+name: Desktop release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - package.json
+    tags: ['v*']
+concurrency:
+  group: desktop-release-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.version.outputs.release }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Detect version change
+        id: version
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          VERSION=$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')
+          RELEASE=false
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            RELEASE=true
+          elif [ "${GITHUB_REF_TYPE:-}" = "tag" ]; then
+            if [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+              echo "Tag $GITHUB_REF_NAME does not match package version v$VERSION" >&2
+              exit 1
+            fi
+            RELEASE=true
+          elif [ "$EVENT_NAME" = "push" ]; then
+            PREVIOUS=$(git show "$EVENT_BEFORE:package.json" 2>/dev/null | python3 -c 'import json, sys; print(json.load(sys.stdin).get("version", ""))' || true)
+            if [ "$VERSION" != "$PREVIOUS" ]; then
+              RELEASE=true
+            fi
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "release=$RELEASE" >> "$GITHUB_OUTPUT"
+          echo "Version $VERSION, release=$RELEASE"
+
+  desktop:
+    needs: check
+    if: needs.check.outputs.release == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: --mac dmg --arm64
+          - os: windows-latest
+            target: --win nsis --x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - name: Verify desktop behavior
+        if: runner.os == 'macOS'
+        run: pnpm exec electron . --verify
+      - run: pnpm exec electron-builder ${{ matrix.target }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MikuMikuFrame-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            release/*.dmg
+            release/*.exe
+
+  release:
+    needs: [check, desktop]
+    if: needs.check.outputs.release == 'true' && needs.desktop.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: MikuMikuFrame-*
+          merge-multiple: true
+          path: installers
+      - name: Publish release with installers and checksums
+        working-directory: installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          sha256sum ./*.dmg ./*.exe > SHA256SUMS
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" ./*.dmg ./*.exe SHA256SUMS \
+              --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" ./*.dmg ./*.exe SHA256SUMS \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "MikuMikuFrame ${TAG#v}" --generate-notes --latest
+          fi

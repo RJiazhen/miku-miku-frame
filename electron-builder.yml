@@ -1,0 +1,38 @@
+appId: app.mikumikuframe.desktop
+productName: MikuMikuFrame
+directories:
+  output: release
+files:
+  - main.mjs
+  - logger.mjs
+  - adapters/open/*.mjs
+  - cursor.mjs
+  - trackpad.mjs
+  - guest.mjs
+  - apps/desktop/assetLinks.mjs
+  - photos.mjs
+  - records.mjs
+  - shutter.mjs
+  - sony.mjs
+  - apps/desktop/dist/**/*
+  - "!apps/desktop/dist/model/**"
+  - node_modules/koffi/**/*
+  - node_modules/@koromix/koffi-*/**/*
+asarUnpack:
+  - "**/koffi.node"
+asar: true
+npmRebuild: false
+mac:
+  target: dmg
+  category: public.app-category.photography
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSCameraUsageDescription: MikuMikuFrame 需要访问相机来预览和拍摄本地合影。
+    NSCameraUseContinuityCameraDeviceType: true
+win:
+  target: nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+afterPack: scripts/local-sign.mjs

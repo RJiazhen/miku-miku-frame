@@ -1,0 +1,35 @@
+{
+  "name": "miku-miku-frame",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "build": "vite build apps/desktop --base ./",
+    "start": "vp run build && electron .",
+    "test": "vp run build && electron . --verify",
+    "build:sony": "node scripts/build-sony.ts",
+    "test:sony": "vp run build && electron . --verify --sony-test",
+    "test:pmx": "vp run build && electron . --verify --pmx",
+    "package:mac": "vp run build && electron-builder --mac dmg --publish never",
+    "package:win": "vp run build && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "@pixiv/three-vrm": "^3.6.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "electron": "^41",
+    "electron-builder": "^26.18.0",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "js-aruco2": "latest",
+    "naive-ui": "^2.45.3",
+    "three": "0.169.0",
+    "vite": "latest",
+    "vue": "^3.5.48"
+  },
+  "productName": "MikuMikuFrame",
+  "description": "Dual-screen desktop AR photo booth",
+  "dependencies": {
+    "koffi": "^3.5.1"
+  }
+}

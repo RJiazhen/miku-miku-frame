@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.20)
+project(mmf_sony LANGUAGES CXX)
+set(SONY_SDK "" CACHE PATH "Unpacked Sony Camera Remote SDK")
+find_path(CR_HEADERS CameraRemote_SDK.h HINTS "${SONY_SDK}" PATH_SUFFIXES app/CRSDK CRSDK include REQUIRED)
+find_library(CR_CORE NAMES Cr_Core HINTS "${SONY_SDK}" PATH_SUFFIXES external/crsdk crsdk lib REQUIRED)
+add_executable(mmf-sony main.cpp)
+target_compile_features(mmf-sony PRIVATE cxx_std_17)
+target_include_directories(mmf-sony PRIVATE "${CR_HEADERS}")
+target_link_libraries(mmf-sony PRIVATE "${CR_CORE}")
+if(WIN32)
+  target_compile_definitions(mmf-sony PRIVATE UNICODE _UNICODE NOMINMAX)
+endif()
+set_target_properties(mmf-sony PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<0:>")
+get_filename_component(runtime "${CR_CORE}" DIRECTORY)
+set(adapters CrAdapter)
+if(APPLE)
+  set(adapters Contents/Frameworks/CrAdapter)
+  set_target_properties(mmf-sony PROPERTIES BUILD_WITH_INSTALL_RPATH TRUE
+    INSTALL_RPATH "@loader_path;@loader_path/${adapters}")
+endif()
+file(GLOB libraries CONFIGURE_DEPENDS "${runtime}/*${CMAKE_SHARED_LIBRARY_SUFFIX}")
+add_custom_target(sony-runtime ALL
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different ${libraries} "$<TARGET_FILE_DIR:mmf-sony>"
+  COMMAND ${CMAKE_COMMAND} -E copy_directory "${runtime}/CrAdapter" "$<TARGET_FILE_DIR:mmf-sony>/${adapters}"
+  DEPENDS mmf-sony VERBATIM)

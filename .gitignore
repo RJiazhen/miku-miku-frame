@@ -1,0 +1,6 @@
+temp/
+node_modules/
+dist/
+apps/desktop/public/model/
+.DS_Store
+release/
