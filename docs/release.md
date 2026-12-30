@@ -6,7 +6,7 @@
 - 有本地授权模型时，使用 `vp run test:pmx` 验证兼容的 PMX、姿势、表情、待机与倒计时定格。避免在公共 CI 中上传模型。
 - macOS 本机测试包运行 `CSC_IDENTITY_AUTO_DISCOVERY=false vp run package:mac`，使用临时签名。Windows x64 安装包运行 `vp run package:win`。生成的文件位于 release，命令不会自动发布。
 - 检查应用归档只包含主进程、构建产物、必要元数据和依赖声明。不得包含个人照片、资源包、API 密钥或测试目录。依赖许可证清单由 Vite 生成。
-- 仓库已启用 GitHub Actions。推送 `main` 且 `package.json` 的 `version` 发生变化时，Desktop release 会自动构建 macOS arm64 和 Windows x64 安装包，macOS 运行完整验证、两个平台均成功构建后创建或更新含安装包和 SHA256SUMS 的 `v<版本>` GitHub Release。也可以在 Actions 页面手动运行 Desktop release 重新发布当前版本；推送与 `package.json` 版本一致的 `v` 标签同样会触发发布。普通分支推送和拉取请求不触发打包。
+- 仓库已启用 GitHub Actions。推送 `main` 且 `package.json` 的 `version` 发生变化时，Desktop release 会自动构建 macOS arm64 和 Windows x64 安装包，两个平台均成功构建后创建或更新含安装包和 SHA256SUMS 的 `v<版本>` GitHub Release。也可以在 Actions 页面手动运行 Desktop release 重新发布当前版本；推送与 `package.json` 版本一致的 `v` 标签同样会触发发布。普通分支推送和拉取请求不触发打包。
 
 ## 正式发行前
 

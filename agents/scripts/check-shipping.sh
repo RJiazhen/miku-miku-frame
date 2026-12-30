@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Both desktop jobs must verify Electron and upload their installers for this commit.
+# Both desktop jobs must upload their installers for this commit.
 set -euo pipefail
 sha=$(git rev-parse HEAD)
 for attempt in {1..12}; do
