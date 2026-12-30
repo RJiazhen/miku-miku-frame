@@ -37,3 +37,9 @@ MikuMikuFrame 是一款双屏 AR 摄影亭软件。工作人员在主屏摆放�
 - 本地开发：`pnpm install`、`pnpm run dev`、`pnpm run test`。
 - 版本发布：更新 `package.json` 中的 `version` 并推送到 `main` 后，GitHub Actions 会自动构建并发布带安装包的 GitHub Release。
 - 更多文档：[架构说明](docs/architecture.md) · [外部快门](docs/shutter.md) · [发行说明](docs/release.md)
+
+## 📄 许可证
+
+- 项目源代码采用 [MIT License](LICENSE)。
+- 内置角色模型 `apps/desktop/darkness.vrm` 与站姿动作 `apps/desktop/standing/*.vmd` 适用各自的原始许可，详情见应用内「关于 → 素材与授权」。
+- Sony Camera Remote SDK 不包含在本仓库中，构建和使用时需遵守 Sony 的许可条款。

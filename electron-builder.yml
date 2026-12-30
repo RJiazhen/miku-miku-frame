@@ -3,6 +3,7 @@ productName: MikuMikuFrame
 directories:
   output: release
 files:
+  - LICENSE
   - main.mjs
   - logger.mjs
   - adapters/open/*.mjs
