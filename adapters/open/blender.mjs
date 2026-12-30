@@ -93,7 +93,7 @@ export function blenderArgs(file) {
   return ["--disable-autoexec", "--python-expr", script, "--", file];
 }
 
-/** Launch independently so the editor survives the photo booth closing. */
+/** Launch independently so the editor survives the app closing. */
 export async function open(file, app) {
   const child = spawn(app.executable, blenderArgs(file), {
     detached: true,

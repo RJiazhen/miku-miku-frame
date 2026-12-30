@@ -27,7 +27,7 @@ function portable(material: T.Material) {
   return result;
 }
 
-/** Restore the captured rig on an independent model. Never touch the live booth scene. */
+/** Restore the captured rig on an independent model. Never touch the live scene. */
 function restore(root: T.Object3D, record: SceneRecord) {
   const parent = new T.Group();
   parent.name = "Character";
@@ -244,7 +244,7 @@ export async function exportShot(name: string, format: Output) {
   );
   if (format === "zip") {
     const photo = await fetch(photoURL(name));
-    if (!photo.ok) throw Error("无法读取合影");
+    if (!photo.ok) throw Error("无法读取照片");
     const files: Record<string, Uint8Array> = {
       "scene.glb": bytes,
       "scene.json": strToU8(JSON.stringify(record, null, 2)),

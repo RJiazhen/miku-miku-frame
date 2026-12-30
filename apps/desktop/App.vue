@@ -303,7 +303,7 @@ const theme = {
           :disabled="phase !== 'live'"
           :type="active ? 'primary' : 'default'"
           @click="active ? guest.close() : guest.open()"
-          >{{ active ? "关闭访客屏" : "开启访客屏" }}</NButton
+          >{{ active ? "关闭副屏" : "开启副屏" }}</NButton
         >
       </header>
       <main :class="mode" :inert="phase !== 'live'" ref="stage">
@@ -697,7 +697,7 @@ const theme = {
           <small v-show="captureBlock" id="readiness" role="status">{{ captureBlock }}</small>
           <NButton id="shot" type="primary" size="large" :loading="saving"
             aria-describedby="readiness" :disabled="!!captureBlock" @click="capture"
-          >拍摄合影</NButton>
+          >拍摄 AR 照片</NButton>
         </div>
       </aside>
       <aside v-if="phase !== 'live'" class="session">
@@ -747,7 +747,7 @@ const theme = {
           </template>
         </output>
         <output v-else>{{ reviewing ? "成片预览" : phase === "countdown" ? "准备拍摄" : status }}</output
-        ><small v-if="live">访客屏 · <kbd>F11</kbd> 全屏 / <kbd>Esc</kbd> 关闭</small>
+        ><small v-if="live">副屏 · <kbd>F11</kbd> 全屏 / <kbd>Esc</kbd> 关闭</small>
       </footer>
     </div>
     <NDrawer v-model:show="aboutOpen" :width="480">
@@ -769,7 +769,7 @@ const theme = {
                 lazy
                 :src="photoURL(photo) + '?thumb'"
                 :preview-src="photoURL(photo)"
-                alt="查看合影"
+                alt="查看照片"
               />
               <figcaption>
                 {{

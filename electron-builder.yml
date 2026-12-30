@@ -29,7 +29,7 @@ mac:
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.plist
   extendInfo:
-    NSCameraUsageDescription: MikuMikuFrame 需要访问相机来预览和拍摄本地合影。
+    NSCameraUsageDescription: MikuMikuFrame 需要访问相机来提供 AR 预览和拍照。
     NSCameraUseContinuityCameraDeviceType: true
 win:
   target: nsis

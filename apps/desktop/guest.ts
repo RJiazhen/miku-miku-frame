@@ -19,7 +19,7 @@ export function guestOutput(source: HTMLCanvasElement) {
     child = window.open("about:blank", "mmf-guest");
     if (!child) return;
     const doc = child.document;
-    doc.title = "MikuMikuFrame · 访客屏";
+    doc.title = "MikuMikuFrame · 副屏";
     doc.body.style.cssText = "margin:0;background:black;overflow:hidden;cursor:none";
     const image = doc.createElement("video");
     image.style.cssText = "display:block;width:100vw;height:100vh;object-fit:contain";

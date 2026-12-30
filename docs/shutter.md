@@ -23,7 +23,7 @@ vp run dev
 1. 选择能同时输出预览和远程拍照的机型。用相同焦距、画幅和裁切，关闭改变取景范围的数码防抖。建议先用标记图对照预览与原片的四角和中心。
 2. 为目标机型提供可信的本地可执行文件。启动应用前将环境变量 `MMF_SHUTTER` 设为其绝对路径。应用只会传入一个参数 `capture`，不会启动 shell 或接受渲染进程提供的命令。
 3. 适配器应触发一次快门，最多 30 秒内将一张朝向正确的 JPEG 写到标准输出并以 0 退出。日志仅写标准错误。图片不超过 64 MiB。不要开启 RAW+JPEG 或连拍。
-4. 开启相机，打开「外部快门」。程序保存原始 JPEG 到 photos/originals，使用相同构图按原片分辨率重新渲染合影。只在画幅匹配时合成。导出受设备 WebGL 纹理和画布大小限制。失败时不开启低清替代拍摄。
+4. 开启相机，打开「外部快门」。程序保存原始 JPEG 到 photos/originals，使用相同构图按原片分辨率重新渲染 AR 照片。只在画幅匹配时合成。导出受设备 WebGL 纹理和画布大小限制。失败时不开启低清替代拍摄。
 5. 在 macOS 和 Windows 上分别用选定机型验证预览、拍摄、原片回传与角色位置。模拟测试仅覆盖应用端流程。
 
 仓库附有可选的 [gPhoto2 示例](../adapters/gphoto2.sh)。在装有 gphoto2 且相机支持远程拍摄的 macOS 上，从仓库根目录运行 `MMF_SHUTTER="$PWD/adapters/gphoto2.sh" vp run start`。示例使用系统 PATH 中的 gphoto2，未随安装包提供。请参考 [gPhoto2 命令手册](https://gphoto.sourceforge.io/doc/manual/ref-gphoto2-cli.html)。Windows 可提供相同约定的原生 exe。

@@ -140,7 +140,7 @@ export async function recordRoute(dir, name, part, request, test) {
       filePath = join(dir, "exports", filename);
     } else {
       const result = await dialog.showSaveDialog({
-        title: photo ? "下载合影" : raw ? "下载无模型原片" : "导出拍摄记录",
+        title: photo ? "下载合成图" : raw ? "下载无模型原片" : "导出拍摄记录",
         defaultPath: filename,
         filters: [{ name: ext.toUpperCase(), extensions: [ext] }],
       });

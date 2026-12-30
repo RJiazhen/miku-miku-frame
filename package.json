@@ -29,7 +29,7 @@
     "vue": "^3.5.48"
   },
   "productName": "MikuMikuFrame",
-  "description": "Dual-screen desktop AR photo booth",
+  "description": "Desktop AR app for PC with an external camera",
   "dependencies": {
     "koffi": "^3.5.1"
   }

@@ -21,7 +21,7 @@ export function configureGuest(operator, test) {
         autoHideMenuBar: true,
         backgroundColor: "#000000",
         show: !test,
-        title: "MikuMikuFrame · 访客屏",
+        title: "MikuMikuFrame · 副屏",
         webPreferences: { backgroundThrottling: false },
       },
     };
